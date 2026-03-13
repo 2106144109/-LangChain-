@@ -1,6 +1,6 @@
 from langchain_community.chat_models import ChatTongyi
 import config_data as config
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from vector_store import VectorStoreService
 from langchain_core.runnables import RunnablePassthrough,RunnableWithMessageHistory, RunnableLambda
 from langchain_core.output_parsers import StrOutputParser
@@ -20,6 +20,7 @@ class RagService(object):
         self.prompt = ChatPromptTemplate(
             [
                 ('system',"以我提供的参考资料为主，回答用户的问题，参考资料：{context}"),
+                MessagesPlaceholder(variable_name="history"),
                 ("human","用户提问：{input}")
             ]
         )

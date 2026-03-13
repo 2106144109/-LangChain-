@@ -16,7 +16,7 @@ class FileChatMessageHistory(BaseChatMessageHistory):
         os.makedirs(os.path.join(self.storage_path),exist_ok=True)
     
     def add_message(self, messages:Sequence[BaseMessage]):
-        all_messages = list[self.messages]
+        all_messages = list(self.messages)
         all_messages.extend(messages)
 
         new_messages = [message_to_dict(message) for message in all_messages]

@@ -10,3 +10,8 @@ k = 2
 
 chat_model_name = 'qwen-plus'
 embedding_model_name = 'text-embedding-v4'
+session_config = {
+    "configurable":{
+        "session_id":"default_user",
+    }
+}
